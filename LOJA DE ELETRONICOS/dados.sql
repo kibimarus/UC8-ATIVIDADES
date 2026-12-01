@@ -62,8 +62,6 @@ VALUES
 ('Câmera Sony Alpha A6400',2019,5499.90,7),
 ('GoPro Hero 12',2023,2499.90,7),
 ('Câmera Canon EOS R50',2023,4299.90,7);
-
-SELECT nome,ano,preco FROM Produto;
 -------------------------------------------------------------------------------------------------
 
 -- TESTES 
@@ -71,13 +69,35 @@ SELECT nome,ano,preco FROM Produto;
 INSERT INTO Categoria(nome)
 VALUES
 ('Redes');
+-- UNIQUE funcionando
+-- explicação: não é possível cadastrar 2 categorias com o mesmo nome pois o comando UNIQUE só deixa que uma categoria tenha tal nome,
+ 
 
 -- exercício 7= tentando cadastrar um prduto sem informar o nome 
 INSERT Produto(ano,preco,id_categoria)
 VALUES
-(2020,2000.90,2);
+('',2020,2000.90,2);
+-- funcionando??
 
 -- exercício 8= tentando cadastrar um produto utilizando uma categoria não existente
 INSERT INTO Produto(nome,ano,preco,id_categoria)
 VALUES
-('Air pods',2020,400.00,9);
+('Air pods',2020,400.00,10);
+-- funcionando
+
+-- exercício 9 = tentando cadastrar dois produtos com o mesmo nome e ver se é permitido
+INSERT INTO Produto(nome,ano,preco,id_categoria)
+VALUES
+('Capa silicone Iphone 11',2024,49.90,5),
+('Capa silicone Iphone 11',2024,49.90,5);
+-- UNIQUE funcionando
+-- explicação: não é possível cadastrar 2 produtos com o mesmo nome pois o comando UNIQUE só deixa que um produto tenha tal nome,
+
+-- exercício 10 = tantando cadastrar um produto sem informar o ano de lançamento
+INSERT INTO Produto(nome,ano,preco,id_categoria)
+VALUES
+('Smart TV ROKU 55', ,39.99,4);
+-- NOT NULL funcionando 
+-- explicação: n
+
+
